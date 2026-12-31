@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="id">
+    <head>
+        <meta charset="UTF-8">
+        <title>Kategori - Cashify</title>
+    </head>
+    <body>
+        <h1>Data Kategori</h1>
+        <table border="1" cellpadding="10">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Nama Kategori</th>
+                    <th>Dibuat oleh</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for Category in categories %}
+                <tr>
+                    <td>{{ category.id }}</td>
+                    <td>{{ category.name }}</td>
+                    <td>{{ category.created_by.username }}</td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="3">Belum ada kategori</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+
+        <br>
+
+        <a href="{% url 'dashboard' %}">Kembali ke dashboard</a>
+    </body>
+</html>

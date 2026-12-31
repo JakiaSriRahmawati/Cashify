@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Cashify</title>
+</head>
+<body>
+    <h1>Dashboard Cashify</h1>
+
+    <p>Selamat datang, {{request.user.username}}!</p>
+
+    <h2>Menu Admin</h2>
+    <ul>
+        <li>
+            <a href="{% url 'category_list' %}">Kategori</a>
+        </li>
+        <li>
+            <a href="{% url 'product_list' %}">Product</a>
+        </li>
+        <li>Riwayat Transaksi</li>
+        <li>Laporan Penjualan</li>
+    </ul>
+
+    <form method="POST" action="{% url 'admin_logout' %}">
+        {% csrf_token %}
+        <button type="submit">Logout</button>
+    </form>
+</body>
+</html>
