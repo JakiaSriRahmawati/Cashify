@@ -67,3 +67,18 @@ def category_create(request):
 
         return redirect('category_list')
     return render(request, 'store/category_create.html')
+
+
+@user_passes_test(lambda user: user.is_staff, login_url='admin_login')
+def category_update(request, id):
+    category = Category.objects.get(id=id)
+
+    if request.method == 'POST':
+        category.name = request.POST.get('name')
+        category.save()
+
+        return redirect('category_list')
+
+    return render(request, 'store/category_update.html', {
+        'category': category
+    })
